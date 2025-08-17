@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Presentation - Khelo Quiz</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body class="present-page">
+    <!-- Presentation Header -->
+    <header class="present-header">
+        <div class="header-container">
+            <div class="header-left">
+                <div class="session-info">
+                    <div class="session-code-display">
+                        <span class="code-label">Session Code:</span>
+                        <span class="session-code" id="sessionCode">ABC123</span>
+                        <button class="copy-code" onclick="copySessionCode()" title="Copy code">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <div class="participants-count">
+                        <i class="fas fa-users"></i>
+                        <span id="participantCount">23</span> participants
+                    </div>
+                </div>
+            </div>
+            <div class="header-center">
+                <div class="slide-controls">
+                    <button class="control-btn" onclick="previousSlide()" id="prevBtn">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <div class="slide-indicator">
+                        <span id="currentSlide">1</span> / <span id="totalSlides">5</span>
+                    </div>
+                    <button class="control-btn" onclick="nextSlide()" id="nextBtn">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="presentation-controls">
+                    <button class="btn btn-outline" onclick="toggleFullscreen()">
+                        <i class="fas fa-expand"></i>
+                    </button>
+                    <button class="btn btn-outline" onclick="showQRCode()">
+                        <i class="fas fa-qrcode"></i> QR Code
+                    </button>
+                    <button class="btn btn-danger" onclick="endPresentation()">
+                        <i class="fas fa-stop"></i> End Session
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Presentation Area -->
+    <main class="present-main">
+        <!-- Current Slide Display -->
+        <div class="slide-display">
+            <div class="slide-container" id="slideContainer">
+                <!-- Multiple Choice Slide -->
+                <div class="slide active" data-slide-id="1" data-type="multiple-choice">
+                    <div class="slide-content">
+                        <h2 class="slide-title">What's your favorite season?</h2>
+                        <div class="poll-results" id="pollResults">
+                            <div class="poll-option" data-option="0">
+                                <div class="option-info">
+                                    <span class="option-text">Spring</span>
+                                    <span class="vote-count" id="votes-0">8 votes</span>
+                                </div>
+                                <div class="option-bar">
+                                    <div class="bar-fill" style="width: 35%"></div>
+                                    <span class="percentage">35%</span>
+                                </div>
+                            </div>
+                            <div class="poll-option" data-option="1">
+                                <div class="option-info">
+                                    <span class="option-text">Summer</span>
+                                    <span class="vote-count" id="votes-1">11 votes</span>
+                                </div>
+                                <div class="option-bar">
+                                    <div class="bar-fill" style="width: 48%"></div>
+                                    <span class="percentage">48%</span>
+                                </div>
+                            </div>
+                            <div class="poll-option" data-option="2">
+                                <div class="option-info">
+                                    <span class="option-text">Autumn</span>
+                                    <span class="vote-count" id="votes-2">3 votes</span>
+                                </div>
+                                <div class="option-bar">
+                                    <div class="bar-fill" style="width: 13%"></div>
+                                    <span class="percentage">13%</span>
+                                </div>
+                            </div>
+                            <div class="poll-option" data-option="3">
+                                <div class="option-info">
+                                    <span class="option-text">Winter</span>
+                                    <span class="vote-count" id="votes-3">1 vote</span>
+                                </div>
+                                <div class="option-bar">
+                                    <div class="bar-fill" style="width: 4%"></div>
+                                    <span class="percentage">4%</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slide-actions">
+                            <button class="btn btn-outline" onclick="clearResults()">
+                                <i class="fas fa-undo"></i> Clear Results
+                            </button>
+                            <button class="btn btn-primary" onclick="exportResults()">
+                                <i class="fas fa-download"></i> Export Results
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar Panel -->
+        <aside class="present-sidebar">
+            <!-- Slide Overview -->
+            <div class="sidebar-section">
+                <h3>Slides</h3>
+                <div class="slides-overview">
+                    <div class="slide-thumb active" data-slide="1" onclick="goToSlide(1)">
+                        <div class="thumb-number">1</div>
+                        <div class="thumb-content">
+                            <h5>Favorite Season</h5>
+                            <p>Multiple Choice</p>
+                        </div>
+                        <div class="response-indicator">23 responses</div>
+                    </div>
+                    <div class="slide-thumb" data-slide="2" onclick="goToSlide(2)">
+                        <div class="thumb-number">2</div>
+                        <div class="thumb-content">
+                            <h5>Rate Our Service</h5>
+                            <p>Rating Scale</p>
+                        </div>
+                        <div class="response-indicator">18 responses</div>
+                    </div>
+                    <div class="slide-thumb" data-slide="3" onclick="goToSlide(3)">
+                        <div class="thumb-number">3</div>
+                        <div class="thumb-content">
+                            <h5>Describe Experience</h5>
+                            <p>Word Cloud</p>
+                        </div>
+                        <div class="response-indicator">15 responses</div>
+                    </div>
+                    <div class="slide-thumb" data-slide="4" onclick="goToSlide(4)">
+                        <div class="thumb-number">4</div>
+                        <div class="thumb-content">
+                            <h5>Questions</h5>
+                            <p>Q&A Session</p>
+                        </div>
+                        <div class="response-indicator">7 questions</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live Activity Feed -->
+            <div class="sidebar-section">
+                <h3>Live Activity</h3>
+                <div class="activity-feed">
+                    <div class="activity-item">
+                        <div class="activity-icon new">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <div class="activity-content">
+                            <p>Sarah joined the session</p>
+                            <span class="activity-time">2s ago</span>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon response">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="activity-content">
+                            <p>Mike answered "Summer"</p>
+                            <span class="activity-time">5s ago</span>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon response">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="activity-content">
+                            <p>Emma answered "Spring"</p>
+                            <span class="activity-time">8s ago</span>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon new">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <div class="activity-content">
+                            <p>Alex joined the session</p>
+                            <span class="activity-time">12s ago</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Participants List -->
+            <div class="sidebar-section">
+                <h3>Participants (23)</h3>
+                <div class="participants-list">
+                    <div class="participant-item">
+                        <div class="participant-avatar">JD</div>
+                        <div class="participant-info">
+                            <span class="participant-name">John Doe</span>
+                            <span class="participant-status active">Active</span>
+                        </div>
+                    </div>
+                    <div class="participant-item">
+                        <div class="participant-avatar">SM</div>
+                        <div class="participant-info">
+                            <span class="participant-name">Sarah Miller</span>
+                            <span class="participant-status active">Active</span>
+                        </div>
+                    </div>
+                    <div class="participant-item">
+                        <div class="participant-avatar">MJ</div>
+                        <div class="participant-info">
+                            <span class="participant-name">Mike Johnson</span>
+                            <span class="participant-status active">Active</span>
+                        </div>
+                    </div>
+                    <div class="participant-item">
+                        <div class="participant-avatar">EW</div>
+                        <div class="participant-info">
+                            <span class="participant-name">Emma Wilson</span>
+                            <span class="participant-status active">Active</span>
+                        </div>
+                    </div>
+                    <div class="participant-item">
+                        <div class="participant-avatar">AB</div>
+                        <div class="participant-info">
+                            <span class="participant-name">Alex Brown</span>
+                            <span class="participant-status active">Active</span>
+                        </div>
+                    </div>
+                    <div class="show-more">
+                        <button class="btn btn-text" onclick="showAllParticipants()">
+                            Show all 23 participants
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <!-- QR Code Modal -->
+    <div class="modal" id="qrCodeModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Share Session Code</h3>
+                <button class="modal-close" onclick="closeQRCode()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="qr-container">
+                    <div class="qr-code" id="qrCode">
+                        <!-- QR code would be generated here -->
+                        <div class="qr-placeholder">
+                            <i class="fas fa-qrcode"></i>
+                            <p>QR Code</p>
+                        </div>
+                    </div>
+                    <div class="qr-info">
+                        <h4>Join at: <span class="join-url">trimeter.com/join</span></h4>
+                        <div class="session-code-large">
+                            <span class="code-text">ABC123</span>
+                            <button class="copy-btn" onclick="copySessionCode()">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                        <p>Participants can scan this QR code or enter the session code on any device.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- End Session Confirmation Modal -->
+    <div class="modal" id="endSessionModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>End Presentation Session?</h3>
+                <button class="modal-close" onclick="closeEndSessionModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to end this presentation session? All participants will be disconnected and you'll be taken back to your dashboard.</p>
+                <div class="session-summary">
+                    <h4>Session Summary:</h4>
+                    <ul>
+                        <li>Duration: 12 minutes</li>
+                        <li>Total Participants: 23</li>
+                        <li>Total Responses: 89</li>
+                        <li>Slides Presented: 4/5</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-outline" onclick="closeEndSessionModal()">
+                    Continue Session
+                </button>
+                <button class="btn btn-danger" onclick="confirmEndSession()">
+                    End Session
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Notifications -->
+    <div class="notifications-container" id="notifications">
+        <!-- Notifications will be dynamically added here -->
+    </div>
+
+    <!-- Shared JavaScript -->
+    <script src="../js/shared.js"></script>
+    
+    <!-- Present Page JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check authentication
+            const authStatus = checkAuthStatus();
+            if (!authStatus.isAuthenticated) {
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            // Initialize presentation
+            initializePresentation();
+        });
+        
+        // Presentation functions
+        function initializePresentation() {
+            // Generate session code if not provided
+            const urlParams = new URLSearchParams(window.location.search);
+            const sessionCode = urlParams.get('code') || generateQuizCode();
+            
+            document.getElementById('sessionCode').textContent = sessionCode;
+            
+            // Initialize WebSocket connection
+            initializeWebSocket(sessionCode);
+        }
+        
+        function initializeWebSocket(sessionCode) {
+            // WebSocket connection for real-time updates
+            console.log('Initializing WebSocket for session:', sessionCode);
+        }
+        
+        function copySessionCode() {
+            const code = document.getElementById('sessionCode').textContent;
+            navigator.clipboard.writeText(code).then(() => {
+                showSuccess('Session code copied to clipboard!');
+            });
+        }
+        
+        function previousSlide() {
+            // Navigate to previous slide
+            console.log('Previous slide');
+        }
+        
+        function nextSlide() {
+            // Navigate to next slide
+            console.log('Next slide');
+        }
+        
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen();
+            } else {
+                document.exitFullscreen();
+            }
+        }
+        
+        function showQRCode() {
+            document.getElementById('qrCodeModal').style.display = 'block';
+        }
+        
+        function closeQRCode() {
+            document.getElementById('qrCodeModal').style.display = 'none';
+        }
+        
+        function endPresentation() {
+            document.getElementById('endSessionModal').style.display = 'block';
+        }
+        
+        function closeEndSessionModal() {
+            document.getElementById('endSessionModal').style.display = 'none';
+        }
+        
+        function confirmEndSession() {
+            showSuccess('Session ended successfully');
+            setTimeout(() => {
+                window.location.href = 'dashboard.html';
+            }, 1000);
+        }
+        
+        function showAllParticipants() {
+            // Show all participants modal
+            console.log('Show all participants');
+        }
+        
+        // Global functions for onclick handlers
+        window.copySessionCode = copySessionCode;
+        window.previousSlide = previousSlide;
+        window.nextSlide = nextSlide;
+        window.toggleFullscreen = toggleFullscreen;
+        window.showQRCode = showQRCode;
+        window.closeQRCode = closeQRCode;
+        window.endPresentation = endPresentation;
+        window.closeEndSessionModal = closeEndSessionModal;
+        window.confirmEndSession = confirmEndSession;
+        window.showAllParticipants = showAllParticipants;
+    </script>
+</body>
+</html>

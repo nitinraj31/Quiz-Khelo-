@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Khelo Quiz</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-page">
+    <!-- Dashboard Header -->
+    <header class="dashboard-header">
+        <div class="header-container">
+            <div class="header-left">
+                <div class="flex items-center">
+                    <div class="w-8 h-8 bg-gradient-to-r from-purple-600 to-pink-600 rounded-lg flex items-center justify-center mr-3">
+                        <i class="fas fa-gamepad text-white text-sm"></i>
+                    </div>
+                    <h2 class="text-xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">Khelo Quiz</h2>
+                </div>
+                <nav class="header-nav">
+                    <a href="dashboard.html" class="nav-link active">Dashboard</a>
+                    <a href="create.html" class="nav-link">Create</a>
+                    <a href="present.html" class="nav-link">Present</a>
+                    <a href="../index.html" class="nav-link">Home</a>
+                </nav>
+            </div>
+            <div class="header-right">
+                <div class="user-menu">
+                    <button class="user-profile" onclick="toggleUserMenu()">
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <span class="user-name">John Doe</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="user-dropdown" id="userDropdown">
+                        <a href="#profile"><i class="fas fa-user-cog"></i> Profile Settings</a>
+                        <a href="#billing"><i class="fas fa-credit-card"></i> Billing</a>
+                        <a href="#help"><i class="fas fa-question-circle"></i> Help Center</a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Sign Out</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Dashboard Content -->
+    <main class="dashboard-main">
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+            <div class="container">
+                <div class="welcome-content">
+                    <div class="welcome-text">
+                        <h1>Welcome back, John!</h1>
+                        <p>Ready to create engaging presentations? Start a new presentation or continue working on existing ones.</p>
+                    </div>
+                    <div class="welcome-actions">
+                        <a href="create.html" class="btn btn-primary btn-large">
+                            <i class="fas fa-plus"></i> New Presentation
+                        </a>
+                        <button class="btn btn-outline btn-large" onclick="startLiveSession()">
+                            <i class="fas fa-play"></i> Start Live Session
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Stats -->
+        <section class="stats-section">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-presentation"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>8</h3>
+                            <p>Total Presentations</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>247</h3>
+                            <p>Total Participants</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-poll"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>342</h3>
+                            <p>Responses Collected</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>12</h3>
+                            <p>Sessions This Month</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Presentations -->
+        <section class="presentations-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Your Presentations</h2>
+                    <div class="section-actions">
+                        <div class="view-toggle">
+                            <button class="toggle-btn active" onclick="switchView('grid')">
+                                <i class="fas fa-th"></i>
+                            </button>
+                            <button class="toggle-btn" onclick="switchView('list')">
+                                <i class="fas fa-list"></i>
+                            </button>
+                        </div>
+                        <a href="create.html" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> New Presentation
+                        </a>
+                    </div>
+                </div>
+
+                <div class="presentations-grid" id="presentationsGrid">
+                    <!-- Presentation Card 1 -->
+                    <div class="presentation-card">
+                        <div class="card-header">
+                            <div class="card-title">
+                                <h3>Team Building Workshop</h3>
+                                <span class="card-date">Last edited 2 days ago</span>
+                            </div>
+                            <div class="card-menu">
+                                <button class="menu-btn" onclick="toggleCardMenu(this)">
+                                    <i class="fas fa-ellipsis-h"></i>
+                                </button>
+                                <div class="card-dropdown">
+                                    <a href="create.html?id=1"><i class="fas fa-edit"></i> Edit</a>
+                                    <a href="present.html?id=1"><i class="fas fa-play"></i> Present</a>
+                                    <a href="#duplicate"><i class="fas fa-copy"></i> Duplicate</a>
+                                    <a href="#export"><i class="fas fa-download"></i> Export</a>
+                                    <div class="dropdown-divider"></div>
+                                    <a href="#delete" class="delete-option"><i class="fas fa-trash"></i> Delete</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-preview">
+                            <div class="preview-slide">
+                                <div class="slide-content">
+                                    <h4>What's your favorite team activity?</h4>
+                                    <div class="preview-poll">
+                                        <div class="poll-option">Team lunch</div>
+                                        <div class="poll-option">Outdoor games</div>
+                                        <div class="poll-option">Workshops</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-stats">
+                            <div class="stat">
+                                <i class="fas fa-question-circle"></i>
+                                <span>5 questions</span>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-users"></i>
+                                <span>23 participants</span>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-chart-bar"></i>
+                                <span>45 responses</span>
+                            </div>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn btn-outline" onclick="editPresentation(1)">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                            <button class="btn btn-primary" onclick="presentLive(1)">
+                                <i class="fas fa-play"></i> Present
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Presentation Card 2 -->
+                    <div class="presentation-card">
+                        <div class="card-header">
+                            <div class="card-title">
+                                <h3>Product Launch Survey</h3>
+                                <span class="card-date">Last edited 1 week ago</span>
+                            </div>
+                            <div class="card-menu">
+                                <button class="menu-btn" onclick="toggleCardMenu(this)">
+                                    <i class="fas fa-ellipsis-h"></i>
+                                </button>
+                                <div class="card-dropdown">
+                                    <a href="create.html?id=2"><i class="fas fa-edit"></i> Edit</a>
+                                    <a href="present.html?id=2"><i class="fas fa-play"></i> Present</a>
+                                    <a href="#duplicate"><i class="fas fa-copy"></i> Duplicate</a>
+                                    <a href="#export"><i class="fas fa-download"></i> Export</a>
+                                    <div class="dropdown-divider"></div>
+                                    <a href="#delete" class="delete-option"><i class="fas fa-trash"></i> Delete</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-preview">
+                            <div class="preview-slide">
+                                <div class="slide-content">
+                                    <h4>Rate our new product</h4>
+                                    <div class="preview-scale">
+                                        <div class="scale-points">
+                                            <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-stats">
+                            <div class="stat">
+                                <i class="fas fa-question-circle"></i>
+                                <span>8 questions</span>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-users"></i>
+                                <span>67 participants</span>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-chart-bar"></i>
+                                <span>124 responses</span>
+                            </div>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn btn-outline" onclick="editPresentation(2)">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                            <button class="btn btn-primary" onclick="presentLive(2)">
+                                <i class="fas fa-play"></i> Present
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Presentation Card 3 -->
+                    <div class="presentation-card">
+                        <div class="card-header">
+                            <div class="card-title">
+                                <h3>Customer Feedback</h3>
+                                <span class="card-date">Last edited 2 weeks ago</span>
+                            </div>
+                            <div class="card-menu">
+                                <button class="menu-btn" onclick="toggleCardMenu(this)">
+                                    <i class="fas fa-ellipsis-h"></i>
+                                </button>
+                                <div class="card-dropdown">
+                                    <a href="create.html?id=3"><i class="fas fa-edit"></i> Edit</a>
+                                    <a href="present.html?id=3"><i class="fas fa-play"></i> Present</a>
+                                    <a href="#duplicate"><i class="fas fa-copy"></i> Duplicate</a>
+                                    <a href="#export"><i class="fas fa-download"></i> Export</a>
+                                    <div class="dropdown-divider"></div>
+                                    <a href="#delete" class="delete-option"><i class="fas fa-trash"></i> Delete</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-preview">
+                            <div class="preview-slide">
+                                <div class="slide-content">
+                                    <h4>Describe your experience</h4>
+                                    <div class="preview-wordcloud">
+                                        <span class="word large">Great</span>
+                                        <span class="word medium">Easy</span>
+                                        <span class="word small">Fast</span>
+                                        <span class="word large">Amazing</span>
+                                        <span class="word small">Quick</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-stats">
+                            <div class="stat">
+                                <i class="fas fa-question-circle"></i>
+                                <span>3 questions</span>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-users"></i>
+                                <span>89 participants</span>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-chart-bar"></i>
+                                <span>178 responses</span>
+                            </div>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn btn-outline" onclick="editPresentation(3)">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                            <button class="btn btn-primary" onclick="presentLive(3)">
+                                <i class="fas fa-play"></i> Present
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Empty State Card -->
+                    <div class="presentation-card empty-card">
+                        <div class="empty-content">
+                            <i class="fas fa-plus-circle"></i>
+                            <h3>Create New Presentation</h3>
+                            <p>Start engaging your audience with interactive polls, quizzes, and more</p>
+                            <a href="create.html" class="btn btn-primary">Get Started</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Activity -->
+        <section class="activity-section">
+            <div class="container">
+                <h2>Recent Activity</h2>
+                <div class="activity-list">
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-play"></i>
+                        </div>
+                        <div class="activity-content">
+                            <p><strong>Team Building Workshop</strong> was presented</p>
+                            <span class="activity-time">2 hours ago</span>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-edit"></i>
+                        </div>
+                        <div class="activity-content">
+                            <p><strong>Product Launch Survey</strong> was edited</p>
+                            <span class="activity-time">1 day ago</span>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="activity-content">
+                            <p><strong>67 new responses</strong> collected for Product Launch Survey</p>
+                            <span class="activity-time">3 days ago</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Shared JavaScript -->
+    <script src="../js/shared.js"></script>
+    
+    <!-- Dashboard JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check authentication
+            const authStatus = checkAuthStatus();
+            if (!authStatus.isAuthenticated) {
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            // Update user name
+            const userNameElements = document.querySelectorAll('.user-name');
+            userNameElements.forEach(element => {
+                element.textContent = authStatus.user.name || authStatus.user.email;
+            });
+            
+            // Load dashboard data
+            loadDashboardData();
+        });
+        
+        // Dashboard functions
+        function loadDashboardData() {
+            // Load presentations, stats, etc.
+            console.log('Loading dashboard data...');
+        }
+        
+        function startLiveSession() {
+            // Generate a new session code
+            const sessionCode = generateQuizCode();
+            showSuccess(`Live session started! Code: ${sessionCode}`);
+            
+            // Redirect to present page
+            setTimeout(() => {
+                window.location.href = `present.html?code=${sessionCode}`;
+            }, 1000);
+        }
+        
+        function editPresentation(id) {
+            window.location.href = `create.html?edit=${id}`;
+        }
+        
+        function presentLive(id) {
+            window.location.href = `present.html?id=${id}`;
+        }
+        
+        function toggleUserMenu() {
+            const dropdown = document.getElementById('userDropdown');
+            dropdown.classList.toggle('show');
+        }
+        
+        function logout() {
+            localStorage.removeItem('kheloQuizToken');
+            localStorage.removeItem('kheloQuizUser');
+            showSuccess('Logged out successfully');
+            setTimeout(() => {
+                window.location.href = '../index.html';
+            }, 1000);
+        }
+        
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const userMenu = document.querySelector('.user-menu');
+            const dropdown = document.getElementById('userDropdown');
+            
+            if (!userMenu.contains(event.target) && dropdown.classList.contains('show')) {
+                dropdown.classList.remove('show');
+            }
+        });
+    </script>
+</body>
+</html>

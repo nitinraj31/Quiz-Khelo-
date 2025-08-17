@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Khelo Quiz</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body class="auth-page">
+    <!-- Navigation Header -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="../index.html">
+                    <div class="flex items-center">
+                        <div class="w-8 h-8 bg-gradient-to-r from-purple-600 to-pink-600 rounded-lg flex items-center justify-center mr-3">
+                            <i class="fas fa-gamepad text-white text-sm"></i>
+                        </div>
+                        <h2 class="text-xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">Khelo Quiz</h2>
+                    </div>
+                </a>
+            </div>
+            <nav class="nav-menu">
+                <a href="../index.html#features" class="nav-link">Features</a>
+                <a href="../index.html#how-it-works" class="nav-link">How It Works</a>
+                <a href="../index.html#pricing" class="nav-link">Pricing</a>
+                <a href="login.html" class="nav-link">Sign In</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Sign Up Form -->
+    <main class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1>Create Your Account</h1>
+                <p>Start creating interactive presentations today</p>
+            </div>
+
+            <form id="signupForm" class="auth-form">
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" name="fullName" required 
+                           placeholder="Enter your full name" aria-describedby="fullNameError">
+                    <div id="fullNameError" class="error-message" role="alert"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required 
+                           placeholder="Enter your email address" aria-describedby="emailError">
+                    <div id="emailError" class="error-message" role="alert"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="password-input">
+                        <input type="password" id="password" name="password" required 
+                               placeholder="Create a password" aria-describedby="passwordError">
+                        <button type="button" class="password-toggle" onclick="togglePassword('password')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="password-requirements">
+                        <p>Password must contain:</p>
+                        <ul>
+                            <li id="length-req">At least 8 characters</li>
+                            <li id="uppercase-req">One uppercase letter</li>
+                            <li id="lowercase-req">One lowercase letter</li>
+                            <li id="number-req">One number</li>
+                        </ul>
+                    </div>
+                    <div id="passwordError" class="error-message" role="alert"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <div class="password-input">
+                        <input type="password" id="confirmPassword" name="confirmPassword" required 
+                               placeholder="Confirm your password" aria-describedby="confirmPasswordError">
+                        <button type="button" class="password-toggle" onclick="togglePassword('confirmPassword')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div id="confirmPasswordError" class="error-message" role="alert"></div>
+                </div>
+
+                <div class="form-group">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="termsAccepted" name="termsAccepted" required>
+                        <label for="termsAccepted">
+                            I agree to the <a href="#terms" target="_blank">Terms of Service</a> 
+                            and <a href="#privacy" target="_blank">Privacy Policy</a>
+                        </label>
+                    </div>
+                    <div id="termsError" class="error-message" role="alert"></div>
+                </div>
+
+                <div class="form-group">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="newsletter" name="newsletter">
+                        <label for="newsletter">Send me updates and tips about creating great presentations</label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-large auth-submit">
+                    <span class="btn-text">Create Account</span>
+                    <i class="fas fa-spinner fa-spin btn-loader" style="display: none;"></i>
+                </button>
+
+                <div class="form-divider">
+                    <span>or</span>
+                </div>
+
+                <div class="social-auth">
+                    <button type="button" class="btn btn-outline social-btn" onclick="signupWithGoogle()">
+                        <i class="fab fa-google"></i>
+                        Sign up with Google
+                    </button>
+                    <button type="button" class="btn btn-outline social-btn" onclick="signupWithMicrosoft()">
+                        <i class="fab fa-microsoft"></i>
+                        Sign up with Microsoft
+                    </button>
+                </div>
+            </form>
+
+            <div class="auth-footer">
+                <p>Already have an account? <a href="login.html">Sign in here</a></p>
+            </div>
+        </div>
+
+        <div class="auth-benefits">
+            <h3>Why Choose Khelo Quiz?</h3>
+            <ul>
+                <li>
+                    <i class="fas fa-check-circle"></i>
+                    <div>
+                        <strong>Easy to Use</strong>
+                        <p>Create interactive presentations in minutes, not hours</p>
+                    </div>
+                </li>
+                <li>
+                    <i class="fas fa-check-circle"></i>
+                    <div>
+                        <strong>Real-Time Engagement</strong>
+                        <p>See audience responses instantly as they participate</p>
+                    </div>
+                </li>
+                <li>
+                    <i class="fas fa-check-circle"></i>
+                    <div>
+                        <strong>Works Everywhere</strong>
+                        <p>No apps needed - works on any device with a browser</p>
+                    </div>
+                </li>
+                <li>
+                    <i class="fas fa-check-circle"></i>
+                    <div>
+                        <strong>Free to Start</strong>
+                        <p>Begin with our free plan, upgrade when you need more</p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer minimal">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2024 Tri Meter. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="#privacy">Privacy Policy</a>
+                    <a href="#terms">Terms of Service</a>
+                    <a href="#contact">Support</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Shared JavaScript -->
+    <script src="../js/shared.js"></script>
+    
+    <!-- Signup Page JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const signupForm = document.getElementById('signupForm');
+            const passwordInput = document.getElementById('password');
+            const confirmPasswordInput = document.getElementById('confirmPassword');
+            
+            // Password validation
+            passwordInput.addEventListener('input', function() {
+                const password = this.value;
+                const validation = validatePassword(password);
+                
+                // Update requirement indicators
+                document.getElementById('length-req').className = validation.errors.length ? 'invalid' : 'valid';
+                document.getElementById('uppercase-req').className = validation.errors.uppercase ? 'invalid' : 'valid';
+                document.getElementById('lowercase-req').className = validation.errors.lowercase ? 'invalid' : 'valid';
+                document.getElementById('number-req').className = validation.errors.numbers ? 'invalid' : 'valid';
+                
+                clearError('passwordError');
+            });
+            
+            // Confirm password validation
+            confirmPasswordInput.addEventListener('input', function() {
+                const password = passwordInput.value;
+                const confirmPassword = this.value;
+                
+                if (confirmPassword && password !== confirmPassword) {
+                    showError('confirmPasswordError', 'Passwords do not match');
+                } else {
+                    clearError('confirmPasswordError');
+                }
+            });
+            
+            signupForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const submitBtn = signupForm.querySelector('.auth-submit');
+                setLoadingState(submitBtn, true);
+                
+                // Clear previous errors
+                clearError('fullNameError');
+                clearError('emailError');
+                clearError('passwordError');
+                clearError('confirmPasswordError');
+                clearError('termsError');
+                
+                const formData = {
+                    fullName: document.getElementById('fullName').value,
+                    email: document.getElementById('email').value,
+                    password: passwordInput.value,
+                    confirmPassword: confirmPasswordInput.value,
+                    termsAccepted: document.getElementById('termsAccepted').checked,
+                    newsletter: document.getElementById('newsletter').checked
+                };
+                
+                // Validation
+                if (!formData.fullName.trim()) {
+                    showError('fullNameError', 'Full name is required');
+                    setLoadingState(submitBtn, false);
+                    return;
+                }
+                
+                if (!validateEmail(formData.email)) {
+                    showError('emailError', 'Please enter a valid email address');
+                    setLoadingState(submitBtn, false);
+                    return;
+                }
+                
+                const passwordValidation = validatePassword(formData.password);
+                if (!passwordValidation.isValid) {
+                    showError('passwordError', 'Password does not meet requirements');
+                    setLoadingState(submitBtn, false);
+                    return;
+                }
+                
+                if (formData.password !== formData.confirmPassword) {
+                    showError('confirmPasswordError', 'Passwords do not match');
+                    setLoadingState(submitBtn, false);
+                    return;
+                }
+                
+                if (!formData.termsAccepted) {
+                    showError('termsError', 'You must accept the terms of service');
+                    setLoadingState(submitBtn, false);
+                    return;
+                }
+                
+                try {
+                    const response = await apiRequest('/auth/register', {
+                        method: 'POST',
+                        body: JSON.stringify({
+                            name: formData.fullName,
+                            email: formData.email,
+                            password: formData.password,
+                            newsletter: formData.newsletter
+                        })
+                    });
+                    
+                    showSuccess('Account created successfully! Please check your email to verify your account.');
+                    
+                    // Redirect to login page
+                    setTimeout(() => {
+                        window.location.href = 'login.html';
+                    }, 2000);
+                    
+                } catch (error) {
+                    showError('emailError', error.message || 'Registration failed. Please try again.');
+                    setLoadingState(submitBtn, false);
+                }
+            });
+            
+            // Social signup functions
+            window.signupWithGoogle = function() {
+                // Implement Google OAuth
+                console.log('Google signup clicked');
+            };
+            
+            window.signupWithMicrosoft = function() {
+                // Implement Microsoft OAuth
+                console.log('Microsoft signup clicked');
+            };
+        });
+    </script>
+</body>
+</html>

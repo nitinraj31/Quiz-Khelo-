@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join Session - Khelo Quiz</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body class="join-page">
+    <!-- Header -->
+    <header class="join-header">
+        <div class="header-container">
+            <div class="header-left">
+                <div class="flex items-center">
+                    <div class="w-8 h-8 bg-gradient-to-r from-purple-600 to-pink-600 rounded-lg flex items-center justify-center mr-3">
+                        <i class="fas fa-gamepad text-white text-sm"></i>
+                    </div>
+                    <h2 class="text-xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">Khelo Quiz</h2>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="session-status" id="sessionStatus">
+                    <span class="status-indicator connected"></span>
+                    <span class="status-text">Connected</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="join-main">
+        <!-- Session Join Form (Initial State) -->
+        <div class="join-container" id="joinContainer">
+            <div class="join-card">
+                <div class="join-header-content">
+                    <h1>Join Live Session</h1>
+                    <p>Enter the session code displayed by your presenter</p>
+                </div>
+
+                <form id="joinForm" class="join-form">
+                    <div class="form-group">
+                        <label for="sessionCode">Session Code</label>
+                        <input type="text" id="sessionCode" name="sessionCode" 
+                               placeholder="Enter 6-digit code" 
+                               maxlength="6" 
+                               pattern="[A-Za-z0-9]{6}" 
+                               required
+                               autocomplete="off">
+                        <div id="codeError" class="error-message" role="alert"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="participantName">Your Name (Optional)</label>
+                        <input type="text" id="participantName" name="participantName" 
+                               placeholder="Enter your name">
+                        <small>Your name will be visible to the presenter</small>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-large">
+                        <span class="btn-text">Join Session</span>
+                        <i class="fas fa-spinner fa-spin btn-loader" style="display: none;"></i>
+                    </button>
+                </form>
+
+                <div class="join-info">
+                    <div class="info-item">
+                        <i class="fas fa-mobile-alt"></i>
+                        <span>Works on any device</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>No registration required</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-bolt"></i>
+                        <span>Real-time responses</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Participant Interface (Hidden Initially) -->
+        <div class="participant-interface" id="participantInterface" style="display: none;">
+            <!-- Session Header -->
+            <div class="session-header">
+                <div class="session-info">
+                    <h2 class="presentation-title" id="presentationTitle">Team Building Workshop</h2>
+                    <div class="session-meta">
+                        <span class="session-code-display">Code: <strong id="displayedCode">ABC123</strong></span>
+                        <span class="participant-count" id="participantCountDisplay">23 participants</span>
+                    </div>
+                </div>
+                <button class="leave-session-btn" onclick="leaveSession()">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+
+            <!-- Question Display Area -->
+            <div class="question-container" id="questionContainer">
+                <!-- Multiple Choice Question -->
+                <div class="question-slide" data-type="multiple-choice" id="currentQuestion">
+                    <div class="question-content">
+                        <h3 class="question-title" id="questionTitle">What's your favorite season?</h3>
+                        
+                        <div class="answer-options" id="answerOptions">
+                            <button class="option-btn" onclick="selectOption(0)" data-option="0">
+                                <span class="option-letter">A</span>
+                                <span class="option-text">Spring</span>
+                            </button>
+                            <button class="option-btn" onclick="selectOption(1)" data-option="1">
+                                <span class="option-letter">B</span>
+                                <span class="option-text">Summer</span>
+                            </button>
+                            <button class="option-btn" onclick="selectOption(2)" data-option="2">
+                                <span class="option-letter">C</span>
+                                <span class="option-text">Autumn</span>
+                            </button>
+                            <button class="option-btn" onclick="selectOption(3)" data-option="3">
+                                <span class="option-letter">D</span>
+                                <span class="option-text">Winter</span>
+                            </button>
+                        </div>
+
+                        <div class="question-actions">
+                            <button class="btn btn-primary" id="submitAnswer" onclick="submitAnswer()" disabled>
+                                Submit Answer
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Response Confirmation -->
+            <div class="response-confirmation" id="responseConfirmation" style="display: none;">
+                <div class="confirmation-content">
+                    <div class="confirmation-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3>Response Submitted!</h3>
+                    <p>Your answer has been recorded. Wait for the next question.</p>
+                    <div class="selected-answer" id="selectedAnswerDisplay">
+                        <span class="answer-label">Your answer:</span>
+                        <span class="answer-value" id="answerValue">Summer</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Waiting State -->
+            <div class="waiting-state" id="waitingState" style="display: none;">
+                <div class="waiting-content">
+                    <div class="waiting-animation">
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                    </div>
+                    <h3>Waiting for next question...</h3>
+                    <p>The presenter will move to the next slide shortly.</p>
+                </div>
+            </div>
+
+            <!-- Word Cloud Interface -->
+            <div class="word-cloud-interface" style="display: none;" data-type="word-cloud">
+                <div class="question-content">
+                    <h3 class="question-title">Describe your experience in one word</h3>
+                    
+                    <div class="text-input-area">
+                        <input type="text" class="word-input" placeholder="Enter a word or phrase..." maxlength="50">
+                        <button class="btn btn-primary" onclick="submitWordCloud()">Submit</button>
+                    </div>
+                    
+                    <div class="live-wordcloud" id="liveWordCloud">
+                        <span class="word size-large">Amazing</span>
+                        <span class="word size-medium">Great</span>
+                        <span class="word size-small">Good</span>
+                        <span class="word size-large">Excellent</span>
+                        <span class="word size-medium">Perfect</span>
+                        <span class="word size-small">Nice</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rating Scale Interface -->
+            <div class="rating-interface" style="display: none;" data-type="rating-scale">
+                <div class="question-content">
+                    <h3 class="question-title">Rate our service</h3>
+                    
+                    <div class="rating-scale">
+                        <div class="scale-labels">
+                            <span class="scale-start">Poor</span>
+                            <span class="scale-end">Excellent</span>
+                        </div>
+                        <div class="scale-buttons">
+                            <button class="scale-btn" onclick="selectRating(1)" data-rating="1">1</button>
+                            <button class="scale-btn" onclick="selectRating(2)" data-rating="2">2</button>
+                            <button class="scale-btn" onclick="selectRating(3)" data-rating="3">3</button>
+                            <button class="scale-btn" onclick="selectRating(4)" data-rating="4">4</button>
+                            <button class="scale-btn" onclick="selectRating(5)" data-rating="5">5</button>
+                            <button class="scale-btn" onclick="selectRating(6)" data-rating="6">6</button>
+                            <button class="scale-btn" onclick="selectRating(7)" data-rating="7">7</button>
+                            <button class="scale-btn" onclick="selectRating(8)" data-rating="8">8</button>
+                            <button class="scale-btn" onclick="selectRating(9)" data-rating="9">9</button>
+                            <button class="scale-btn" onclick="selectRating(10)" data-rating="10">10</button>
+                        </div>
+                        <button class="btn btn-primary" id="submitRating" onclick="submitRating()" disabled>
+                            Submit Rating
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q&A Interface -->
+            <div class="qa-interface" style="display: none;" data-type="q-and-a">
+                <div class="question-content">
+                    <h3 class="question-title">Ask your questions</h3>
+                    
+                    <div class="qa-input-area">
+                        <textarea class="question-input" placeholder="Type your question here..." maxlength="500"></textarea>
+                        <div class="input-footer">
+                            <div class="character-count">
+                                <span id="charCount">0</span>/500
+                            </div>
+                            <button class="btn btn-primary" onclick="submitQuestion()">
+                                <i class="fas fa-paper-plane"></i> Submit Question
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="submitted-questions" id="submittedQuestions">
+                        <h4>Your Questions</h4>
+                        <div class="question-list">
+                            <!-- Submitted questions will appear here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Open Text Interface -->
+            <div class="text-interface" style="display: none;" data-type="open-text">
+                <div class="question-content">
+                    <h3 class="question-title">Share your thoughts</h3>
+                    
+                    <div class="text-input-area">
+                        <textarea class="text-input" placeholder="Enter your response..." maxlength="1000"></textarea>
+                        <div class="input-footer">
+                            <div class="character-count">
+                                <span id="textCharCount">0</span>/1000
+                            </div>
+                            <button class="btn btn-primary" onclick="submitText()">Submit Response</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Session Ended State -->
+        <div class="session-ended" id="sessionEnded" style="display: none;">
+            <div class="ended-content">
+                <div class="ended-icon">
+                    <i class="fas fa-flag-checkered"></i>
+                </div>
+                <h2>Session Ended</h2>
+                <p>Thank you for participating! The presenter has ended the session.</p>
+                <div class="session-summary">
+                    <h4>Your Participation</h4>
+                    <div class="participation-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">5</span>
+                            <span class="stat-label">Questions Answered</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">15</span>
+                            <span class="stat-label">Minutes Participated</span>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="joinAnother()">
+                    Join Another Session
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Error Modal -->
+    <div class="modal" id="errorModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Connection Error</h3>
+                <button class="modal-close" onclick="closeErrorModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p id="errorMessage">Unable to connect to the session. Please check your session code and try again.</p>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-primary" onclick="closeErrorModal()">Try Again</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast-container" id="toastContainer">
+        <!-- Toast notifications will appear here -->
+    </div>
+
+    <!-- Shared JavaScript -->
+    <script src="../js/shared.js"></script>
+    
+    <!-- Join Page JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize join page
+            initializeJoinPage();
+        });
+        
+        // Join page functions
+        function initializeJoinPage() {
+            const joinForm = document.getElementById('joinForm');
+            const sessionCodeInput = document.getElementById('sessionCode');
+            
+            // Auto-format session code
+            sessionCodeInput.addEventListener('input', function() {
+                this.value = this.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+            });
+            
+            joinForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const submitBtn = joinForm.querySelector('.btn-primary');
+                setLoadingState(submitBtn, true);
+                
+                const sessionCode = sessionCodeInput.value.trim();
+                const participantName = document.getElementById('participantName').value.trim();
+                
+                if (sessionCode.length !== 6) {
+                    showError('codeError', 'Please enter a valid 6-digit session code');
+                    setLoadingState(submitBtn, false);
+                    return;
+                }
+                
+                try {
+                    // Join session
+                    await joinSession(sessionCode, participantName);
+                    
+                    showSuccess('Successfully joined session!');
+                    
+                    // Show participant interface
+                    document.getElementById('joinContainer').style.display = 'none';
+                    document.getElementById('participantInterface').style.display = 'block';
+                    
+                    // Initialize WebSocket connection
+                    initializeWebSocket(sessionCode);
+                    
+                } catch (error) {
+                    showError('codeError', error.message || 'Failed to join session');
+                    setLoadingState(submitBtn, false);
+                }
+            });
+        }
+        
+        async function joinSession(sessionCode, participantName) {
+            // Simulate joining session
+            console.log('Joining session:', sessionCode, 'as:', participantName);
+            
+            // Update UI
+            document.getElementById('displayedCode').textContent = sessionCode;
+            document.getElementById('presentationTitle').textContent = 'Live Session';
+        }
+        
+        function initializeWebSocket(sessionCode) {
+            // WebSocket connection for real-time updates
+            console.log('Initializing WebSocket for session:', sessionCode);
+        }
+        
+        function submitVote(optionIndex) {
+            // Submit vote for multiple choice
+            console.log('Voting for option:', optionIndex);
+            showSuccess('Vote submitted!');
+        }
+        
+        function submitWord(word) {
+            // Submit word for word cloud
+            console.log('Submitting word:', word);
+            showSuccess('Word submitted!');
+        }
+        
+        function submitRating(rating) {
+            // Submit rating
+            console.log('Submitting rating:', rating);
+            showSuccess('Rating submitted!');
+        }
+        
+        function submitQuestion() {
+            // Submit question for Q&A
+            const questionInput = document.querySelector('.question-input');
+            const question = questionInput.value.trim();
+            
+            if (question) {
+                console.log('Submitting question:', question);
+                showSuccess('Question submitted!');
+                questionInput.value = '';
+            }
+        }
+        
+        function submitText() {
+            // Submit text response
+            const textInput = document.querySelector('.text-input');
+            const text = textInput.value.trim();
+            
+            if (text) {
+                console.log('Submitting text:', text);
+                showSuccess('Response submitted!');
+                textInput.value = '';
+            }
+        }
+        
+        function leaveSession() {
+            if (confirm('Are you sure you want to leave this session?')) {
+                showSuccess('Left session successfully');
+                setTimeout(() => {
+                    window.location.reload();
+                }, 1000);
+            }
+        }
+        
+        function joinAnother() {
+            window.location.reload();
+        }
+        
+        function closeErrorModal() {
+            document.getElementById('errorModal').style.display = 'none';
+        }
+        
+        // Global functions for onclick handlers
+        window.submitVote = submitVote;
+        window.submitWord = submitWord;
+        window.submitRating = submitRating;
+        window.submitQuestion = submitQuestion;
+        window.submitText = submitText;
+        window.leaveSession = leaveSession;
+        window.joinAnother = joinAnother;
+        window.closeErrorModal = closeErrorModal;
+    </script>
+</body>
+</html>
